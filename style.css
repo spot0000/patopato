@@ -389,3 +389,8 @@ h1,h2,.sub,.stats li{overflow-wrap:anywhere}
 .play-banner .demo i{animation:pressf 2.4s infinite}
 .play-banner .demo.d1 img.pop,.play-banner .demo.d1 img:not(.pop),.play-banner .demo.d1 i{animation-delay:-1.6s}
 .play-banner .demo.d2 img.pop,.play-banner .demo.d2 img:not(.pop),.play-banner .demo.d2 i{animation-delay:-.8s}
+/* narrow cards: keep text inside the card, drop the word "downloads" when it doesn't fit (Louis 12/1) */
+.toy{grid-template-columns:minmax(0,1fr)}
+.toy .body{grid-template-columns:minmax(0,1fr);container-type:inline-size}
+@container (max-width:240px){.toy .pill .word{display:none}}
+@container (max-width:240px){.toy .pill.heat3 .dlico{display:none}.toy .pill{padding:2px 8px}}

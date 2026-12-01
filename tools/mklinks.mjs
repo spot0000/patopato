@@ -6,8 +6,8 @@ const window = {}; eval(fs.readFileSync(dir + '/data.js', 'utf8'));
 const mapFile = dir + '/shortlinks.js';
 const have = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile, 'utf8').replace(/^[^{]*/, '').replace(/;\s*$/, '')) : {};
 const want = [];
-for (const m of window.PP_MW) want.push({ k: m.id, url: 'https://makerworld.com/en/models/' + m.id, path: 'web-' + m.id, title: 'web?W ' + m.t });
-for (const p of window.PP_PATREON) { const id = p.u.match(/(\d+)\/?$/)[1]; want.push({ k: p.u, url: p.u, path: 'web-pat-' + id, title: 'web?atreon ' + p.t }); }
+for (const m of window.PP_MW) want.push({ k: m.id, url: 'https://makerworld.com/en/models/' + m.id, path: 'web-' + m.id, title: 'web→MW ' + m.t });
+for (const p of window.PP_PATREON) { const id = p.u.match(/(\d+)\/?$/)[1]; want.push({ k: p.u, url: p.u, path: 'web-pat-' + id, title: 'web→Patreon ' + p.t }); }
 const todo = want.filter(w => !have[w.k]);
 console.log('total', want.length, 'new', todo.length);
 if (dry) { console.log(todo.slice(0, 3)); process.exit(0); }
